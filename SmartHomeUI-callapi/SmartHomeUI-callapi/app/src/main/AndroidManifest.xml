@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+
+    <uses-permission android:name="android.permission.RECORD_AUDIO"/>
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MICROPHONE" />
+
+    <!-- Permissions for ESP-IDF Provisioning library -->
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
+    <uses-permission android:name="android.permission.INTERNET"/>
+    <uses-permission android:name="android.permission.RECORD_AUDIO"/>
+    <uses-permission android:name="android.permission.QUERY_ALL_PACKAGES"/>
+    <uses-permission android:name="android.permission.BLUETOOTH" />
+    <uses-permission android:name="android.permission.BLUETOOTH_ADMIN" />
+    <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
+    <uses-permission android:name="android.permission.BLUETOOTH_SCAN" />
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+    <uses-permission android:name="android.permission.CHANGE_WIFI_STATE" />
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+
+    <!-- Features for BLE support -->
+    <uses-feature android:name="android.hardware.bluetooth_le" android:required="true" />
+    <application
+        android:allowBackup="true"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="@xml/backup_rules"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.SmarthomeUI"
+        android:usesCleartextTraffic="true"
+        android:networkSecurityConfig="@xml/network_security_config"
+        tools:targetApi="31">
+        <activity android:name=".smarthome.ui.activity.RoomDetailsActivity"/>
+        <activity android:name=".smarthome.ui.activity.HouseRoomsActivity"/>
+        <activity android:name=".smarthome.ui.activity.UpdateAccountActivity"/>
+        <activity android:name=".smarthome.ui.activity.ChangePasswordActivity"/>
+
+        <activity
+            android:name=".smarthome.ui.activity.AllRoomsActivity"
+            android:exported="false" />
+        <activity
+            android:name=".smarthome.ui.activity.DeviceInventoryActivity"
+            android:exported="false"/>
+        <activity android:name=".smarthome.ui.activity.SettingsActivity"
+            android:exported="false" />
+        <activity android:name=".smarthome.ui.activity.RegisterActivity"
+            android:exported="false" />
+        <activity android:name=".smarthome.ui.activity.LoginActivity"
+            android:exported="false" />
+        <activity android:name=".smarthome.ui.activity.AdminDashboardActivity"
+            android:exported="false" />
+        <activity android:name=".smarthome.ui.activity.UserManagementActivity"
+            android:exported="false" />
+        <activity android:name=".smarthome.ui.activity.RoomManagementActivity"
+            android:exported="false" />
+        <activity android:name=".smarthome.ui.activity.DeviceManagementActivity"
+            android:exported="false" />
+        <activity android:name=".smarthome.ui.activity.HouseListActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+        <activity android:name=".smarthome.ai_speech_reg.MainActivitySR"
+            android:exported="true">
+<!--            <intent-filter>-->
+<!--                <action android:name="android.intent.action.MAIN" />-->
+<!--                <category android:name="android.intent.category.LAUNCHER" />-->
+<!--            </intent-filter>-->
+        </activity>
+        <activity android:name=".smarthome.ui.activity.BLEScanActivity" android:exported="false" />
+        <activity android:name=".smarthome.ui.activity.WiFiProvisionActivity" android:exported="false" />
+
+        <!-- Firebase Cloud Messaging Service -->
+        <service
+            android:name=".smarthome.service.MyFirebaseMessagingService"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="com.google.firebase.MESSAGING_EVENT" />
+            </intent-filter>
+        </service>
+        
+        <!-- Wake Word Listener Service (OLD - using SpeechRecognizer, causes beeps) -->
+        <service
+            android:name=".smarthome.service.WakeWordService"
+            android:enabled="false"
+            android:exported="false"
+            android:foregroundServiceType="microphone" />
+            
+        <!-- VAD Wake Word Service - DISABLED -->
+        <service
+            android:name=".smarthome.service.VADWakeWordService"
+            android:enabled="false"
+            android:exported="false"
+            android:foregroundServiceType="microphone" />
+            
+        <!-- Vosk Wake Word Service - Offline, Free, Open Source -->
+        <service
+            android:name=".smarthome.service.VoskWakeWordService"
+            android:enabled="true"
+            android:exported="false"
+            android:foregroundServiceType="microphone" />
+    </application>
+
+</manifest>
